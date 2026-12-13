@@ -1,7 +1,7 @@
 import 'package:chat_app/core/shared/widget/custom_text_widget.dart';
 import 'package:chat_app/core/utils/app_colors.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ignore: must_be_immutable
 class CustomButtonWidget extends StatelessWidget {
@@ -36,7 +36,10 @@ class CustomButtonWidget extends StatelessWidget {
               fontWeight: .w700,
             ),
 
-            Icon(Icons.arrow_circle_right_outlined),
+            Icon(
+              Icons.arrow_circle_right_outlined,
+              color: AppColors.surface.color,
+            ),
           ],
         ),
       ),

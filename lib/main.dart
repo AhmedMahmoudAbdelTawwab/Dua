@@ -3,15 +3,16 @@ import 'package:chat_app/features/auth/sign_up/presentation/view/screens/welcome
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  runApp(const Dua());
+  runApp(Dua());
 }
 
 class Dua extends StatelessWidget {
-  const new({super.key});
+  const Dua({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(scaffoldBackgroundColor: AppColors.surface.color),
       home: WelcomeScreen(),
     );

@@ -4,7 +4,7 @@ import 'package:chat_app/core/shared/widget/text_rich_widget.dart';
 import 'package:chat_app/core/utils/app_colors.dart';
 import 'package:chat_app/core/utils/app_icons.dart';
 import 'package:chat_app/core/utils/app_images.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const new({super.key});
@@ -19,48 +19,60 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: Row(
-          mainAxisAlignment: .spaceBetween,
+          mainAxisSize: .min,
           spacing: 8,
           children: [
             Image.asset(AppIcons.duaIcon),
-            CustomTextWidget(data: "Dua", fontSize: 26, fontWeight: .w700),
+            CustomTextWidget(data: "Dua", fontSize: 20, fontWeight: .w700),
           ],
         ),
         actions: [
           Container(
             height: 24,
             width: 109,
+            alignment: .center,
             decoration: BoxDecoration(
               color: AppColors.primaryContainer.color,
               borderRadius: .circular(100),
             ),
             child: CustomTextWidget(
               data: "Private & Fast",
-              fontSize: 16,
+              fontSize: 12,
               color: AppColors.success.color,
+              fontWeight: .w500,
             ),
           ),
         ],
       ),
       body: Column(
-        children: [
+        spacing: 20,
+        mainAxisAlignment: .center,
+        children: <Widget>[
           Image.asset(AppImages.welcomeImageScreen),
           CustomTextWidget(
             data: "Stay Connected, Stay Closer",
-            fontSize: 24,
+            fontSize: 28,
             fontWeight: .w900,
           ),
           CustomTextWidget(
             data: "Share everyday moments, crystal-clear voice notes, and private conversations with the friends and family who matter most.",
-            fontSize: 22,
+            fontSize: 15,
           ),
-          CustomButtonWidget(data: "Get Started", onPressed: () {}),
         ],
       ),
-      bottomNavigationBar: TextRichWidget(
-        routeName: "",
-        colorisedText: "Log In",
-        primaryText: "Already have an account? ",
+      bottomNavigationBar: Column(
+        spacing: 14,
+        mainAxisSize: .min,
+        children: [
+          CustomButtonWidget(onPressed: () {}, data: "Get Started"),
+
+          TextRichWidget(
+            colorisedText: "Log In",
+            primaryText: "Already have an account? ",
+            routeName: "",
+          ),
+          SizedBox(height: 10),
+        ],
       ),
     );
   }

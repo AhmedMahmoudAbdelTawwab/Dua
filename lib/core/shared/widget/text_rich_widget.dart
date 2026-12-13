@@ -3,7 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 class TextRichWidget extends StatelessWidget {
-  const TextRichWidget({
+   TextRichWidget({
     super.key,
     required this.routeName,
     required this.colorisedText,
