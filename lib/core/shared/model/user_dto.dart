@@ -4,7 +4,7 @@ class UserDto {
   UserDto({this.email, this.name, required this.id});
   late String? email;
   late String? name;
-  String id;
+  String? id;
   factory UserDto.fromJson(Map<String, dynamic> json) {
     return UserDto(
       email: json["email"] as String,

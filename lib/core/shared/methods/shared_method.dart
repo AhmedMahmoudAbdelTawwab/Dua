@@ -4,32 +4,27 @@ import 'package:chat_app/core/shared/model/user_dto.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-class SharedMethod {
-  final _firebaseAuthInstance = FirebaseAuth.instance;
-  final _fireStoreInstance = FirebaseFirestore.instance;
+abstract class SharedMethod {
+  static final _fireStoreInstance = FirebaseFirestore.instance;
 
-  Future<FireBaseResult<UserDto>> addUser({
-    required String email,
-    required String password,
-    required String name,
+  static CollectionReference<UserDto> get getCollection => _fireStoreInstance
+      .collection("users")
+      .withConverter<UserDto>(
+        fromFirestore: (snapshot, _) => UserDto.fromJson(snapshot.data()!),
+        toFirestore: (user, _) => user.toJson(),
+      );
+
+  static Future<FireBaseResult<UserDto>> addUser({
+    required UserCredential credential,
+    required UserDto user,
   }) async {
     try {
-      final UserCredential credential = await _firebaseAuthInstance
-          .createUserWithEmailAndPassword(email: email, password: password);
-      final String uid = credential.user!.uid;
-      final CollectionReference<UserDto> collection = _fireStoreInstance
-          .collection("users")
-          .withConverter<UserDto>(
-            fromFirestore: (snapshot, _) => UserDto.fromJson(snapshot.data()!),
-            toFirestore: (user, _) => user.toJson(),
-          );
-      UserDto user;
-      final docRef = await collection.doc(uid).get();
+      String userId = credential.user!.uid;
+      final docRef = await getCollection.doc(userId).get();
       if (docRef.exists || docRef.data() != null) {
         return FireBaseError<UserDto>("user already exist");
       } else {
-        user = UserDto(id: uid, name: name, email: email);
-        await collection.doc(uid).set(user);
+        await getCollection.doc(userId).set(user);
       }
       return FireBaseSuccess<UserDto>(user);
     } catch (e) {

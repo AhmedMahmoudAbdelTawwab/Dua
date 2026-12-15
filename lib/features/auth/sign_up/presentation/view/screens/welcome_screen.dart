@@ -1,8 +1,9 @@
+import 'package:chat_app/core/shared/routes/app_routes.dart';
+import 'package:chat_app/core/shared/widget/app_bar_icon_widget.dart';
 import 'package:chat_app/core/shared/widget/custom_button_widget.dart';
 import 'package:chat_app/core/shared/widget/custom_text_widget.dart';
 import 'package:chat_app/core/shared/widget/text_rich_widget.dart';
 import 'package:chat_app/core/utils/app_colors.dart';
-import 'package:chat_app/core/utils/app_icons.dart';
 import 'package:chat_app/core/utils/app_images.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,14 +19,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: Row(
-          mainAxisSize: .min,
-          spacing: 8,
-          children: [
-            Image.asset(AppIcons.duaIcon),
-            CustomTextWidget(data: "Dua", fontSize: 20, fontWeight: .w700),
-          ],
-        ),
+        leading: AppBarIconWidget(),
         actions: [
           Container(
             height: 24,
@@ -64,7 +58,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         spacing: 14,
         mainAxisSize: .min,
         children: [
-          CustomButtonWidget(onPressed: () {}, data: "Get Started"),
+          CustomButtonWidget(
+            onPressed: () {
+              Navigator.pushNamed((context), AppRoutes.signInScreen);
+              setState(() {});
+            },
+            data: "Get Started",
+          ),
 
           TextRichWidget(
             colorisedText: "Log In",
