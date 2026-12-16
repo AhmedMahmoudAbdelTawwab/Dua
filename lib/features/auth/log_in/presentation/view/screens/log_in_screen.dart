@@ -19,6 +19,7 @@ class LogInScreen extends StatefulWidget {
 
 class _LogInScreenState extends State<LogInScreen> {
   final _emailContoller = TextEditingController();
+  final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   void dispose() {
     _emailContoller.dispose();
@@ -65,7 +66,7 @@ class _LogInScreenState extends State<LogInScreen> {
                     validator: ValidatorApp.validateEmail,
                   ),
                   TextFormFiledCustomWidget(
-                    controller: _emailContoller,
+                    controller: _passwordController,
                     label: "Password",
                     hintText: "..................",
                     prefixIcon: AppIcons.emailIcon,
