@@ -1,6 +1,8 @@
 import 'package:chat_app/core/service_locator/service_locator.dart';
 import 'package:chat_app/core/shared/routes/app_routes.dart';
 import 'package:chat_app/core/utils/app_colors.dart';
+import 'package:chat_app/features/auth/log_in/presentation/view/screens/log_in_screen.dart';
+import 'package:chat_app/features/auth/sign_up/presentation/view/screens/sign_in_screen.dart';
 import 'package:chat_app/features/auth/sign_up/presentation/view/screens/welcome_screen.dart';
 import 'package:chat_app/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -21,12 +23,12 @@ class Dua extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        scaffoldBackgroundColor: AppColors.surface.color,
+        scaffoldBackgroundColor: AppColors.surface,
         appBarTheme: AppBarTheme(backgroundColor: Colors.transparent),
       ),
 
       routes: AppRoutes.routes,
-      home: WelcomeScreen(),
+      home: SignInScreen(),
     );
   }
 }

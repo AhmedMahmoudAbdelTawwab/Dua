@@ -1,12 +1,18 @@
-import 'package:chat_app/core/shared/widget/custom_text_widget.dart';
+import 'package:chat_app/core/shared/widget/common/custom_text_widget.dart';
 import 'package:chat_app/core/utils/app_colors.dart';
 
 import 'package:material_ui/material_ui.dart';
 
 // ignore: must_be_immutable
 class CustomButtonWidget extends StatelessWidget {
-  CustomButtonWidget({super.key, required this.onPressed, required this.data});
+  CustomButtonWidget({
+    super.key,
+    required this.onPressed,
+    required this.data,
+    this.showIcon,
+  });
   String data;
+  bool? showIcon;
   void Function() onPressed;
 
   @override
@@ -22,7 +28,7 @@ class CustomButtonWidget extends StatelessWidget {
         height: 56,
         width: double.maxFinite,
         decoration: BoxDecoration(
-          color: AppColors.primary.color,
+          color: AppColors.primary,
           borderRadius: BorderRadius.circular(50),
         ),
         child: Row(
@@ -32,14 +38,15 @@ class CustomButtonWidget extends StatelessWidget {
             CustomTextWidget(
               data: data,
               fontSize: 16,
-              color: AppColors.surface.color,
+              color: AppColors.surface,
               fontWeight: .w700,
             ),
-
-            Icon(
-              Icons.arrow_circle_right_outlined,
-              color: AppColors.surface.color,
-            ),
+            showIcon != null
+                ? Icon(
+                    Icons.arrow_circle_right_outlined,
+                    color: AppColors.surface,
+                  )
+                : SizedBox.shrink(),
           ],
         ),
       ),

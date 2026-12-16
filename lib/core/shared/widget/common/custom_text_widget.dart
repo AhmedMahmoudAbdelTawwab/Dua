@@ -1,5 +1,5 @@
 import 'package:chat_app/core/utils/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ignore: must_be_immutable
 class CustomTextWidget extends StatelessWidget {
@@ -23,7 +23,7 @@ class CustomTextWidget extends StatelessWidget {
       textAlign: textAlign ?? .center,
       style: TextStyle(
         fontSize: fontSize,
-        color: color ?? AppColors.inkBlack.color,
+        color: color ?? AppColors.inkBlack,
         fontWeight: fontWeight ?? .w400,
       ),
     );
