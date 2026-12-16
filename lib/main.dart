@@ -22,7 +22,7 @@ class Dua extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        scaffoldBackgroundColor: AppColors.surface.color,
+        scaffoldBackgroundColor: AppColors.surface,
         appBarTheme: AppBarTheme(backgroundColor: Colors.transparent),
       ),
 

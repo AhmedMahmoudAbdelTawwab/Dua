@@ -1,8 +1,8 @@
 import 'package:chat_app/core/shared/routes/app_routes.dart';
-import 'package:chat_app/core/shared/widget/app_bar_icon_widget.dart';
-import 'package:chat_app/core/shared/widget/custom_button_widget.dart';
-import 'package:chat_app/core/shared/widget/custom_text_widget.dart';
-import 'package:chat_app/core/shared/widget/text_rich_widget.dart';
+import 'package:chat_app/core/shared/widget/common/app_bar_icon_widget.dart';
+import 'package:chat_app/core/shared/widget/common/custom_button_widget.dart';
+import 'package:chat_app/core/shared/widget/common/custom_text_widget.dart';
+import 'package:chat_app/core/shared/widget/auth/text_rich_widget.dart';
 import 'package:chat_app/core/utils/app_colors.dart';
 import 'package:chat_app/core/utils/app_images.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,13 +26,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             width: 109,
             alignment: .center,
             decoration: BoxDecoration(
-              color: AppColors.primaryContainer.color,
+              color: AppColors.primaryContainer,
               borderRadius: .circular(100),
             ),
             child: CustomTextWidget(
               data: "Private & Fast",
               fontSize: 12,
-              color: AppColors.success.color,
+              color: AppColors.success,
               fontWeight: .w500,
             ),
           ),

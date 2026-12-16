@@ -3,7 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 class TextRichWidget extends StatelessWidget {
-   TextRichWidget({
+  TextRichWidget({
     super.key,
     required this.routeName,
     required this.colorisedText,
@@ -23,7 +23,7 @@ class TextRichWidget extends StatelessWidget {
             text: colorisedText,
             style: TextStyle(
               fontSize: 16,
-              color: AppColors.success.color,
+              color: AppColors.success,
               fontWeight: .w700,
             ),
             recognizer: TapGestureRecognizer()
