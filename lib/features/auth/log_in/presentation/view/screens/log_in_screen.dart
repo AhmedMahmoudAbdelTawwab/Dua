@@ -8,13 +8,14 @@ class LogInScreen extends StatefulWidget {
 }
 
 class _LogInScreenState extends State<LogInScreen> {
-  final formKey = 
+  final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Form(
-        key: ,
-        child: Column(children: [],)),
+        key: _formKey,
+        child: Column(children: []),
+      ),
     );
   }
 }
